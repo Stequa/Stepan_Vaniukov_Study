@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ru">
+ <head><meta charset="utf-8"><title>JS запуск</title></head>
+ <body>
+ <script type="module">
+    
+ const mas=[ 2, 3, 4, 5, 7, 8, 6, 10, 9];
+//  function min(mas){
+//     let minn=100000;
+//     for(let i=0; i<mas.length; i++){ if (mas[i]<minn) {minn=mas[i]} }
+//     return minn
+
+//  }
+export const min = arr => Math.min(...arr);
+//  function max(mas){
+//     let minn=0;
+//     for(let i=0; i<mas.length; i++){ if (mas[i]>minn) {minn=mas[i]} }
+//     return minn
+//  }
+ export const max = arr => Math.max(...arr);
+
+ function Sort(order, ar){
+    let arr=[...ar];
+    if (order==true){
+        let k=1;
+        while (k!=0){
+            k=0
+            for (let i=0; i+1<arr.length; i++){
+                if (arr[i]>arr[i+1]){
+                    k+=1;
+                    let m=arr[i]
+                    arr[i]=arr[i+1];
+                    arr[i+1]=m;
+                }
+            }
+        }
+    }
+    else{
+        let k=1;
+        while (k!=0){
+            k=0
+            for (let i=0; i+1<arr.length; i++){
+                if (arr[i]<arr[i+1]){
+                    k+=1;
+                    let m=arr[i]
+                    arr[i]=arr[i+1];
+                    arr[i+1]=m;
+                }
+            }
+        }
+ }
+ return arr;
+}
+function Find(arr, element) {
+    for (let i = 0; i < arr.length; i++) {
+        if (typeof arr[i] !== 'number') {
+            throw new Error(`Ошибка: элемент "${arr[i]}" на позиции ${i} не является числом`);
+        }
+    }
+    for (let i = 0; i < arr.length; i++) {
+        if (arr[i] === element) {
+            return true;
+        }
+    }
+    return false;
+}
+
+// function Find(arr, element) {
+//     return arr.includes(element);
+// }
+const dubl=[2, 2, 2, 3, 3, 4, 5, 6, 6]
+function replica(el, index, arr){
+    return arr.indexOf(el) === index;
+}
+function ReplicaRemove(arr){
+    for (let i = 0; i < arr.length; i++) {
+        if (typeof arr[i] !== 'number') {
+            throw new Error(`Ошибка: элемент "${arr[i]}" на позиции ${i} не является числом`);
+        }
+    }
+    return arr.filter(replica)
+}
+console.log(min(mas), max(mas));
+console.log(Sort(true, mas), Sort(false, mas))
+console.log(Find(mas, 2))
+console.log(ReplicaRemove(dubl))
+ </script>
+ </body>
+</html>
